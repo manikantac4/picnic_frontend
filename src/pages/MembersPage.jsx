@@ -135,10 +135,10 @@ export default function MembersPage({
           rollNumber: cat.rollNumber,
           name: cat.name,
           group: cat.rollNumber.startsWith('LE') ? 'Lateral Entry' : 'Regular',
-          amountDue: defaultFee,
+          amountDue: cat.amountDue ?? defaultFee,
           paid: isPaid,
           paymentMethod: method,
-          amountPaid: isPaid ? defaultFee : 0,
+          amountPaid: isPaid ? cat.amountDue ?? defaultFee : 0,
         });
         onDataUpdated({
           memberAdd: res.member,
@@ -217,13 +217,14 @@ export default function MembersPage({
 
     const cat = rollOptions.find((s) => s.rollNumber === value);
     if (cat) {
+      const fee = cat.amountDue ?? defaultFee;
       setForm((prev) => ({
         ...prev,
         rollNumber: cat.rollNumber,
         name: cat.name,
         group: cat.rollNumber.startsWith('LE') ? 'Lateral Entry' : 'Regular',
-        amountDue: defaultFee,
-        amountPaid: defaultFee,
+        amountDue: fee,
+        amountPaid: fee,
       }));
     }
   }
